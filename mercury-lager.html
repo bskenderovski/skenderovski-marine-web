@@ -316,6 +316,19 @@ h1,h2,h3,h4,.font-display{font-family:'Oswald',sans-serif;letter-spacing:-0.015e
         </div>
       </article>
 
+      <article class="product-card reveal" style="transition-delay:.78s;" onclick="openProd('f250')" tabindex="0" onkeydown="if(event.key==='Enter')openProd('f250')" role="button">
+        <div class="img-wrap">
+          <img src="https://cdn11.bigcommerce.com/s-5a502/images/stencil/500x659/products/4223/23379/Mercury-250-Outboard--Engine-Verado-Port__34517.1678748169.jpg?c=2" alt="Mercury F 250 XL AMS DTS" loading="lazy">
+        </div>
+        <div class="card-body">
+          <p class="product-name">Mercury F 250 XL AMS DTS</p>
+          <p style="font-family:'Inter',sans-serif;font-size:.82rem;color:var(--ink-soft);">250 HP · 3049 cc · 260 кг</p>
+          <div class="product-price" style="margin-top:.25rem;">1.701.350 <span class="cur">ден</span></div>
+          <div style="font-size:.75rem;color:var(--ink-soft);font-family:'Inter',sans-serif;">≈ 27.530 €</div>
+          <div class="product-actions"><button class="btn btn-primary" style="width:100%;border:none;" data-i18n="prod.view">Разгледај</button></div>
+        </div>
+      </article>
+
     </div>
     <p style="font-family:'Inter',sans-serif;font-size:.82rem;color:var(--ink-soft);text-align:center;margin-top:2.5rem;line-height:1.6;" data-i18n="section.note">* Цените се информативни и подлежат на промена. Контактирајте нè за финална понуда и достапност.</p>
 
@@ -424,6 +437,7 @@ const PRODUCTS={
   f150cf: {name:'Mercury F 150 XL EFI CF', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbghtUHDkftIdWapQDn6wnUZbmm1RIzCGOfWIrgMlKnuwtXKPZVKzkhkx4&s=10', badge:'5 год. гаранција',badgeCls:'badge-sub', hp:'150 / 110.3',cc:'2065 cc',wt:'213 кг',cyl:'4',price:'1.070.000 ден',eur:'≈ 17.350 €', wa:'Mercury+F+150+XL+EFI+CF+motor'},
   f200:   {name:'Mercury F 200 XL CMS DTS',   img:'https://clevermarin.com/cdn/shop/files/mercury-f200-l-xl-cxl-cms-uzun-extra-uzun-saft-distan-takma-deniz-motoru-f200cms.jpg?v=1765271609', badge:'5 год. гаранција',badgeCls:'badge-sub', hp:'200 / 149',  cc:'3049 cc',wt:'230 кг',cyl:'4',price:'1.317.000 ден',eur:'≈ 21.340 €', wa:'Mercury+F+200+XL+CMS+DTS+motor'},
   f200cf: {name:'Mercury F 200 XL CMS DTS CF', img:'https://cdn11.bigcommerce.com/s-5a502/images/stencil/1280x1280/products/4171/23808/Mercury-200hp-four-stroke-outboard-cold-fusion-white__11386.1677629346.jpg?c=2', badge:'5 год. гаранција',badgeCls:'badge-sub', hp:'200 / 149',  cc:'3049 cc',wt:'230 кг',cyl:'4',price:'1.376.000 ден',eur:'≈ 22.300 €', wa:'Mercury+F+200+XL+CMS+DTS+CF+motor'},
+  f250:   {name:'Mercury F 250 XL AMS DTS',    img:'https://cdn11.bigcommerce.com/s-5a502/images/stencil/500x659/products/4223/23379/Mercury-250-Outboard--Engine-Verado-Port__34517.1678748169.jpg?c=2', badge:'5 год. гаранција',badgeCls:'badge-sub', hp:'250 / 183.9',cc:'3049 cc',wt:'260 кг',cyl:'6',price:'1.701.350 ден',eur:'≈ 27.530 €', wa:'Mercury+F+250+XL+AMS+DTS+motor'},
 };
 const LANG={
   mk:{
