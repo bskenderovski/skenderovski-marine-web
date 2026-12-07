@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 
-/* ── Brand/page shortcuts (shown at top of results) ──────── */
+/* ── Brand/page shortcuts ─────────────────────────────────── */
 var PAGES=[
   {n:'Sea Ray — сите чамци на лагер',   kw:'sea ray camci boat spx sdx',               url:'sea-ray-lager.html',  ico:'⛵'},
   {n:'Jeanneau — сите чамци на лагер',  kw:'jeanneau camci camarat fisher boat cap wa',  url:'jeanneau-lager.html', ico:'⛵'},
@@ -11,7 +11,7 @@ var PAGES=[
   {n:'Сите чамци — Sea Ray и Jeanneau', kw:'camci camac boat сите all',                 url:'camci.html',          ico:'⛵'},
 ];
 
-/* ── Sub → lager page mapping ────────────────────────────── */
+/* ── Sub → lager page ────────────────────────────────────── */
 var SUB_PAGE={
   'Sea Ray':'sea-ray-lager.html',
   'Jeanneau':'jeanneau-lager.html',
@@ -20,9 +20,9 @@ var SUB_PAGE={
   'Jobe':'jobe.html'
 };
 
-/* ── Full product catalog ─────────────────────────────────── */
+/* ── Catalog  (key = exact id/name passed to openProd / openProdModal) ── */
 var C=[
-  /* Sea Ray */
+  /* ── Sea Ray (individual pages, no key needed) ── */
   {n:'Sea Ray 190 SPX Outboard',sub:'Sea Ray',p:'59.990 €',img:'media/camci-na-lager/spx-190-outboard/screenshot-2026-02-10-201652.png',url:'boat-sr-190-spx-outboard.html'},
   {n:'Sea Ray SPX 210 Outboard',sub:'Sea Ray',p:'95.520 €',img:'media/camci-na-lager/spx-210-outboard/spx210obhorizon.png',url:'boat-sr-spx-210-outboard.html'},
   {n:'Sea Ray SPX 210 — Crna Horizont linija',sub:'Sea Ray',p:'87.050 €',img:'media/camci-na-lager/spx-210-black-horizonstripe/spx210crnsivalinija.png',url:'boat-sr-spx-210-unit1.html'},
@@ -30,110 +30,117 @@ var C=[
   {n:'Sea Ray SDX 230 Outboard',sub:'Sea Ray',p:'118.250 €',img:'media/camci-na-lager/sdx-230-outboard/screenshot-2026-10-27-105438.png',url:'boat-sr-sdx-230-ob.html'},
   {n:'Sea Ray SDX 250 Highline',sub:'Sea Ray',p:'',img:'media/camci-na-lager/sdx-250-highline/250-sdx-highline-edition.png',url:'boat-sr-sdx-250-highline.html'},
   {n:'Sea Ray SDX 250 Outboard',sub:'Sea Ray',p:'',img:'media/camci-na-lager/sdx-250-ob/sdx250obteget.png',url:'boat-sr-sdx-250-outboard.html'},
-  /* Jeanneau */
+  /* ── Jeanneau (individual pages, no key needed) ── */
   {n:'Jeanneau Cap Camarat 6.5 CC',sub:'Jeanneau',p:'77.590 €',img:'media/camci-na-lager/cap-camarat-6-5-cc/6-5-cc.png',url:'boat-jn-cc-65.html'},
   {n:'Jeanneau Cap Camarat 7.5 WA',sub:'Jeanneau',p:'122.000 €',img:'media/camci-na-lager/cap-camarat-7-5-wa/7-5-wa.png',url:'boat-jn-cc-75-wa.html'},
   {n:'Jeanneau Merry Fisher 895',sub:'Jeanneau',p:'',img:'media/camci-na-lager/merry-fisher-895/mf-895.jpg',url:'boat-jn-mf-895.html'},
-  /* Mercury */
-  {n:'Mercury F 3.5',sub:'Mercury',p:'82.190 ден',img:'https://shop.mercurymarine.com/media/catalog/product/0/1/01c1b790f0b120cacc32fa3bee8f20f06e7f670e40d727bcf2b11d270f223d58.jpeg?optimize=low&bg-color=255,255,255&fit=bounds&height=&width=',url:'mercury-lager.html'},
-  {n:'Mercury F 5',sub:'Mercury',p:'100.000 ден',img:'https://shop.mercurymarine.com/media/catalog/product/7/f/7fc37e5762b52247eebfacb62c08ddf7898cd66bfee1da2263f23f99a76a64f5.jpeg?optimize=low&bg-color=255,255,255&fit=bounds&height=&width=',url:'mercury-lager.html'},
-  {n:'Mercury F 6',sub:'Mercury',p:'108.000 ден',img:'https://shop.mercurymarine.com/media/catalog/product/5/6/56cc88d434039f61b3831ecb20ed16ed4bb8d074f17120ea98cb3e08d81d5eed.jpeg?optimize=low&bg-color=255,255,255&fit=bounds&height=&width=',url:'mercury-lager.html'},
-  {n:'Mercury F 9.9 EFI',sub:'Mercury',p:'188.490 ден',img:'https://shop.mercurymarine.com/media/catalog/product/c/d/cd9f8bdeca0f86b9e5cdbe5c9d3f2ed03946e947333d0723db1c63b2dde04489.jpeg?optimize=low&bg-color=255,255,255&fit=bounds&height=&width=',url:'mercury-lager.html'},
-  {n:'Mercury F 9.9 Karb.',sub:'Mercury',p:'179.200 ден',img:'https://shop.mercurymarine.com/media/catalog/product/c/d/cd9f8bdeca0f86b9e5cdbe5c9d3f2ed03946e947333d0723db1c63b2dde04489.jpeg?optimize=low&bg-color=255,255,255&fit=bounds&height=&width=',url:'mercury-lager.html'},
-  {n:'Mercury F 20 ELH EFI',sub:'Mercury',p:'268.000 ден',img:'https://media1.svb-media.de/en/images/fullsize/506554/mercury-f20-efi-eh-outboard-motor-short-shaft-electric-start.jpg',url:'mercury-lager.html'},
-  {n:'Mercury F 60 ELPT EFI',sub:'Mercury',p:'521.000 ден',img:'https://www.garantboats.eu/images/uploader/pa/584x584.g/pakabinimas-variklis-mercury-f60-elpt-ct-1.png?v=1653563437',url:'mercury-lager.html'},
-  {n:'Mercury F 100 ELPT',sub:'Mercury',p:'779.000 ден',img:'https://www.garantboats.eu/images/uploader/pa/572x572.g/pakabinamas-valties-variklis-mercury-f100-xl-ct-1-1.png?v=1689074273',url:'mercury-lager.html'},
-  {n:'Mercury F 115 ELPT',sub:'Mercury',p:'835.000 ден',img:'https://www.garantboats.eu/images/uploader/pa/572x572.g/pakabinamas-variklis-mercury-f115-exlpt-4s-kopija-1.png?v=1686118907',url:'mercury-lager.html'},
-  {n:'Mercury F 150 XL EFI',sub:'Mercury',p:'1.009.000 ден',img:'https://www.garantboats.eu/images/uploader/pa/564x564.g/pakabinamas-variklis-mercury-f150-xl-1.png?v=1653475532',url:'mercury-lager.html'},
-  {n:'Mercury F 150 XL EFI Cold Fusion',sub:'Mercury',p:'1.070.000 ден',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbghtUHDkftIdWapQDn6wnUZbmm1RIzCGOfWIrgMlKnuwtXKPZVKzkhkx4&s=10',url:'mercury-lager.html'},
-  {n:'Mercury F 200 XL CMS DTS',sub:'Mercury',p:'1.317.000 ден',img:'https://clevermarin.com/cdn/shop/files/mercury-f200-l-xl-cxl-cms-uzun-extra-uzun-saft-distan-takma-deniz-motoru-f200cms.jpg?v=1765271609',url:'mercury-lager.html'},
-  {n:'Mercury F 200 XL CMS DTS Cold Fusion',sub:'Mercury',p:'1.376.000 ден',img:'https://cdn11.bigcommerce.com/s-5a502/images/stencil/1280x1280/products/4171/23808/Mercury-200hp-four-stroke-outboard-cold-fusion-white__11386.1677629346.jpg?c=2',url:'mercury-lager.html'},
-  {n:'Mercury F 250 XL AMS DTS',sub:'Mercury',p:'1.701.350 ден',img:'https://cdn11.bigcommerce.com/s-5a502/images/stencil/500x659/products/4223/23379/Mercury-250-Outboard--Engine-Verado-Port__34517.1678748169.jpg?c=2',url:'mercury-lager.html'},
-  /* Vesta */
-  {n:'Vesta Marine Jet 750',sub:'Vesta',p:'77.250 ден',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-jet-4.jpg',url:'vesta-lager.html'},
-  {n:'Vesta Marine 750',sub:'Vesta',p:'105.060 ден',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-750-2.jpg',url:'vesta-lager.html'},
-  {n:'Vesta Marine 1000',sub:'Vesta',p:'117.420 ден',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-1000-3.jpg',url:'vesta-lager.html'},
-  {n:'Vesta Marine 1300',sub:'Vesta',p:'166.860 ден',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-1300-5.jpg',url:'vesta-lager.html'},
-  {n:'Vesta Marine 1800',sub:'Vesta',p:'215.680 ден',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-1800-3.jpg',url:'vesta-lager.html'},
-  {n:'Vesta Marine 2700',sub:'Vesta',p:'301.580 ден',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-2700-3.jpg',url:'vesta-lager.html'},
-  {n:'Vesta Marine 3500',sub:'Vesta',p:'370.180 ден',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-3500-3.jpg',url:'vesta-lager.html'},
-  {n:'Vesta Marine 4000',sub:'Vesta',p:'412.820 ден',img:'',url:'vesta-lager.html'},
-  {n:'Vesta Marine 5000',sub:'Vesta',p:'486.980 ден',img:'',url:'vesta-lager.html'},
-  {n:'Vesta Marine Jet Duo',sub:'Vesta',p:'',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-jet-duo-5.jpg',url:'vesta-lager.html'},
-  /* Jobe — Гуми */
-  {n:'Jobe Hotseat 1P',sub:'Jobe',lbl:'Гуми',p:'10.950 ден',img:'https://www.jobesports.com/uploads/product/230124003-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Hydra 1P',sub:'Jobe',lbl:'Гуми',p:'10.790 ден',img:'https://www.jobesports.com/uploads/product/230125001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Revolve 1P',sub:'Jobe',lbl:'Гуми',p:'16.290 ден',img:'https://www.jobesports.com/uploads/product/230120001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Rumble Red 1P',sub:'Jobe',lbl:'Гуми',p:'7.190 ден',img:'https://www.jobesports.com/uploads/product/230123002-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Rumble Teal 1P',sub:'Jobe',lbl:'Гуми',p:'7.190 ден',img:'https://www.jobesports.com/uploads/product/230123001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Shark 1P',sub:'Jobe',lbl:'Гуми',p:'16.300 ден',img:'https://www.jobesports.com/uploads/product/230125003-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Trooper 1P',sub:'Jobe',lbl:'Гуми',p:'20.300 ден',img:'https://www.jobesports.com/uploads/product/230524001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Airstream 2P',sub:'Jobe',lbl:'Гуми',p:'17.850 ден',img:'https://www.jobesports.com/uploads/product/230225003-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Binar 2P',sub:'Jobe',lbl:'Гуми',p:'28.250 ден',img:'https://www.jobesports.com/uploads/product/230223001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Compound 2P',sub:'Jobe',lbl:'Гуми',p:'33.350 ден',img:'https://www.jobesports.com/uploads/product/230225002-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Double Trouble 2P',sub:'Jobe',lbl:'Гуми',p:'11.500 ден',img:'https://www.jobesports.com/uploads/product/230223003-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Droplet 2P',sub:'Jobe',lbl:'Гуми',p:'17.990 ден',img:'https://www.jobesports.com/uploads/product/230225001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Proton 2P',sub:'Jobe',lbl:'Гуми',p:'22.790 ден',img:'https://www.jobesports.com/uploads/product/230226003-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Tribal 3P',sub:'Jobe',lbl:'Гуми',p:'26.790 ден',img:'https://www.jobesports.com/uploads/product/230322001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Binar 3P',sub:'Jobe',lbl:'Гуми',p:'36.450 ден',img:'https://www.jobesports.com/uploads/product/230323001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Droplet 3P',sub:'Jobe',lbl:'Гуми',p:'24.390 ден',img:'https://www.jobesports.com/uploads/product/230325004-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Proton 3P',sub:'Jobe',lbl:'Гуми',p:'34.350 ден',img:'https://www.jobesports.com/uploads/product/230326002-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Binar 4P',sub:'Jobe',lbl:'Гуми',p:'40.300 ден',img:'https://www.jobesports.com/uploads/product/230423001-zoom.jpg',url:'jobe.html'},
-  /* Jobe — Вејкборд */
-  {n:'Jobe Logo Wakeboard',sub:'Jobe',lbl:'Вејкборд',p:'19.000 ден',img:'https://www.jobesports.com/uploads/product/272524001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Prolix Wakeboard',sub:'Jobe',lbl:'Вејкборд',p:'23.600 ден',img:'https://www.jobesports.com/uploads/product/272525001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Vanity Wakeboard',sub:'Jobe',lbl:'Вејкборд',p:'20.500 ден',img:'https://www.jobesports.com/uploads/product/272524002-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Nitro Vezovi',sub:'Jobe',lbl:'Вејкборд',p:'19.390 ден',img:'https://www.jobesports.com/uploads/product/393020001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Republik Vezovi',sub:'Jobe',lbl:'Вејкборд',p:'16.890 ден',img:'https://www.jobesports.com/uploads/product/393123001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Host Vezovi',sub:'Jobe',lbl:'Вејкборд',p:'16.690 ден',img:'https://www.jobesports.com/uploads/product/393121002-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Jinx Junior Set Wakeboard',sub:'Jobe',lbl:'Вејкборд',p:'31.980 ден',img:'https://www.jobesports.com/uploads/product/278821008-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Logo + Maze Set Wakeboard',sub:'Jobe',lbl:'Вејкборд',p:'29.750 ден',img:'https://www.jobesports.com/uploads/product/278824012-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Vanity + Maze Set Wakeboard',sub:'Jobe',lbl:'Вејкборд',p:'36.190 ден',img:'https://www.jobesports.com/uploads/product/278824010-zoom.jpg',url:'jobe.html'},
-  /* Jobe — Скии */
-  {n:'Jobe Allegre Combo Skii Crveni',sub:'Jobe',lbl:'Скии',p:'17.600 ден',img:'https://www.jobesports.com/uploads/product/203326002-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Allegre Combo Skii Tirkizni',sub:'Jobe',lbl:'Скии',p:'17.600 ден',img:'https://www.water-motion.gr/4505-superlarge_default/jobe-allegre-combo-waterskis-teal.jpg',url:'jobe.html'},
-  {n:'Jobe Allegre Combo Skii Zeleni',sub:'Jobe',lbl:'Скии',p:'17.800 ден',img:'https://www.jobesports.com/uploads/product/203326003-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Hemi Combo Skii',sub:'Jobe',lbl:'Скии',p:'18.490 ден',img:'https://www.jobesports.com/uploads/product/202426001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Buzz Trainers Skii',sub:'Jobe',lbl:'Скии',p:'14.500 ден',img:'https://www.jobesports.com/uploads/product/203421001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Mode Slalom Mono Skii',sub:'Jobe',lbl:'Скии',p:'14.390 ден',img:'https://www.jobesports.com/uploads/product/262526001-zoom.jpg',url:'jobe.html'},
-  /* Jobe — Мулти */
-  {n:'Jobe Chipper Multi Position Board',sub:'Jobe',lbl:'Мулти',p:'19.550 ден',img:'https://www.jobesports.com/uploads/product/252525001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Omnia Multi Position Board',sub:'Jobe',lbl:'Мулти',p:'29.350 ден',img:'https://www.jobesports.com/uploads/product/252325001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Stimmel Multi Position Board',sub:'Jobe',lbl:'Мулти',p:'19.550 ден',img:'https://www.jobesports.com/uploads/product/252525002-zoom.jpg',url:'jobe.html'},
-  /* Jobe — Елеци */
-  {n:'Jobe Fragment Life Vest Maski',sub:'Jobe',lbl:'Елеци',p:'10.700 ден',img:'https://www.jobesports.com/uploads/product/244923010-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Neoprene Life Vest Maski',sub:'Jobe',lbl:'Елеци',p:'7.100 ден',img:'https://www.jobesports.com/uploads/product/244922002-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Segmented Jet Life Vest Maski',sub:'Jobe',lbl:'Елеци',p:'8.790 ден',img:'https://www.jobesports.com/uploads/product/244921008-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Fragment Vest Men Burgundy',sub:'Jobe',lbl:'Елеци',p:'10.700 ден',img:'https://www.jobesports.com/uploads/product/244922009-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Fragment Vest Men Grey',sub:'Jobe',lbl:'Елеци',p:'10.150 ден',img:'https://www.jobesports.com/uploads/product/244924001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe 4 Buckle Vest Maski Plav',sub:'Jobe',lbl:'Елеци',p:'4.550 ден',img:'https://www.jobesports.com/uploads/product/244823020-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Dual Vest Maski',sub:'Jobe',lbl:'Елеци',p:'2.870 ден',img:'https://www.jobesports.com/uploads/product/244823024-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Neoprene Vest Women Rose Pink',sub:'Jobe',lbl:'Елеци',p:'8.850 ден',img:'https://www.jobesports.com/uploads/product/244922005-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Unify Life Vest Women',sub:'Jobe',lbl:'Елеци',p:'8.690 ден',img:'https://www.jobesports.com/uploads/product/244923006-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Neoprene Vest Youth Green',sub:'Jobe',lbl:'Елеци',p:'5.520 ден',img:'https://www.jobesports.com/uploads/product/244921011-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Safety Vest Detski',sub:'Jobe',lbl:'Елеци',p:'6.590 ден',img:'https://www.jobesports.com/uploads/product/244920001-zoom.jpg',url:'jobe.html'},
-  /* Jobe — SUP */
-  {n:'Jobe Aero Yarra 10.6 SUP',sub:'Jobe',lbl:'SUP',p:'46.700 ден',img:'https://www.jobesports.com/uploads/product/486425009-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Duna Elite 11.6 SUP',sub:'Jobe',lbl:'SUP',p:'78.200 ден',img:'https://www.jobesports.com/uploads/product/486423004-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Leona 10.6 SUP',sub:'Jobe',lbl:'SUP',p:'49.990 ден',img:'https://www.jobesports.com/uploads/product/486423003-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Veslo za SUP Fiberglass',sub:'Jobe',lbl:'SUP',p:'11.950 ден',img:'https://www.jobesports.com/uploads/product/486721005-zoom.jpg',url:'jobe.html'},
-  /* Jobe — Пумпи */
-  {n:'Jobe Foot Pump',sub:'Jobe',lbl:'Пумпи',p:'1.550 ден',img:'https://www.jobesports.com/uploads/product/410017101-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Air Pump 12V',sub:'Jobe',lbl:'Пумпи',p:'2.100 ден',img:'https://www.jobesports.com/uploads/product/410019003-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Air Pump 230V',sub:'Jobe',lbl:'Пумпи',p:'2.500 ден',img:'https://www.jobesports.com/uploads/product/410019001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Portable Electric Air Pump USB',sub:'Jobe',lbl:'Пумпи',p:'18.900 ден',img:'https://www.jobesports.com/uploads/product/410022001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe SUP Pump 12V',sub:'Jobe',lbl:'Пумпи',p:'12.490 ден',img:'https://www.jobesports.com/uploads/product/410020001-zoom.jpg',url:'jobe.html'},
-  /* Jobe — Друго */
-  {n:'Jobe PWC Fender Black',sub:'Jobe',lbl:'Друго',p:'1.500 ден',img:'https://www.jobesports.com/uploads/product/400020001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Emergency Cord',sub:'Jobe',lbl:'Друго',p:'2.190 ден',img:'https://www.jobesports.com/uploads/product/420021001-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Infinity Defender 2M',sub:'Jobe',lbl:'Друго',p:'20.050 ден',img:'https://www.jobesports.com/uploads/product/281026010-zoom.jpg',url:'jobe.html'},
-  /* Jobe — Infinity */
-  {n:'Jobe Mini Manta Dusek',sub:'Jobe',lbl:'Infinity',p:'20.000 ден',img:'https://www.jobesports.com/uploads/product/280025002-zoom.jpg',url:'jobe.html'},
-  {n:'Jobe Infinity Comfort Chair',sub:'Jobe',lbl:'Infinity',p:'15.250 ден',img:'https://www.jobesports.com/uploads/product/281020010-zoom.jpg',url:'jobe.html'}
+  /* ── Mercury — key = PRODUCTS object key ── */
+  {n:'Mercury F 3.5',sub:'Mercury',p:'82.190 ден',key:'f35',img:'https://shop.mercurymarine.com/media/catalog/product/0/1/01c1b790f0b120cacc32fa3bee8f20f06e7f670e40d727bcf2b11d270f223d58.jpeg?optimize=low&bg-color=255,255,255&fit=bounds&height=&width=',url:'mercury-lager.html'},
+  {n:'Mercury F 5',sub:'Mercury',p:'100.000 ден',key:'f5',img:'https://shop.mercurymarine.com/media/catalog/product/7/f/7fc37e5762b52247eebfacb62c08ddf7898cd66bfee1da2263f23f99a76a64f5.jpeg?optimize=low&bg-color=255,255,255&fit=bounds&height=&width=',url:'mercury-lager.html'},
+  {n:'Mercury F 6',sub:'Mercury',p:'108.000 ден',key:'f6',img:'https://shop.mercurymarine.com/media/catalog/product/5/6/56cc88d434039f61b3831ecb20ed16ed4bb8d074f17120ea98cb3e08d81d5eed.jpeg?optimize=low&bg-color=255,255,255&fit=bounds&height=&width=',url:'mercury-lager.html'},
+  {n:'Mercury F 9.9 EFI',sub:'Mercury',p:'188.490 ден',key:'f99efi',img:'https://shop.mercurymarine.com/media/catalog/product/c/d/cd9f8bdeca0f86b9e5cdbe5c9d3f2ed03946e947333d0723db1c63b2dde04489.jpeg?optimize=low&bg-color=255,255,255&fit=bounds&height=&width=',url:'mercury-lager.html'},
+  {n:'Mercury F 9.9 Karb.',sub:'Mercury',p:'179.200 ден',key:'f99carb',img:'https://shop.mercurymarine.com/media/catalog/product/c/d/cd9f8bdeca0f86b9e5cdbe5c9d3f2ed03946e947333d0723db1c63b2dde04489.jpeg?optimize=low&bg-color=255,255,255&fit=bounds&height=&width=',url:'mercury-lager.html'},
+  {n:'Mercury F 20 ELH EFI',sub:'Mercury',p:'268.000 ден',key:'f20',img:'https://media1.svb-media.de/en/images/fullsize/506554/mercury-f20-efi-eh-outboard-motor-short-shaft-electric-start.jpg',url:'mercury-lager.html'},
+  {n:'Mercury F 60 ELPT EFI',sub:'Mercury',p:'521.000 ден',key:'f60',img:'https://www.garantboats.eu/images/uploader/pa/584x584.g/pakabinimas-variklis-mercury-f60-elpt-ct-1.png?v=1653563437',url:'mercury-lager.html'},
+  {n:'Mercury F 100 ELPT',sub:'Mercury',p:'779.000 ден',key:'f100',img:'https://www.garantboats.eu/images/uploader/pa/572x572.g/pakabinamas-valties-variklis-mercury-f100-xl-ct-1-1.png?v=1689074273',url:'mercury-lager.html'},
+  {n:'Mercury F 115 ELPT',sub:'Mercury',p:'835.000 ден',key:'f115',img:'https://www.garantboats.eu/images/uploader/pa/572x572.g/pakabinamas-variklis-mercury-f115-exlpt-4s-kopija-1.png?v=1686118907',url:'mercury-lager.html'},
+  {n:'Mercury F 150 XL EFI',sub:'Mercury',p:'1.009.000 ден',key:'f150',img:'https://www.garantboats.eu/images/uploader/pa/564x564.g/pakabinamas-variklis-mercury-f150-xl-1.png?v=1653475532',url:'mercury-lager.html'},
+  {n:'Mercury F 150 XL EFI Cold Fusion',sub:'Mercury',p:'1.070.000 ден',key:'f150cf',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbghtUHDkftIdWapQDn6wnUZbmm1RIzCGOfWIrgMlKnuwtXKPZVKzkhkx4&s=10',url:'mercury-lager.html'},
+  {n:'Mercury F 200 XL CMS DTS',sub:'Mercury',p:'1.317.000 ден',key:'f200',img:'https://clevermarin.com/cdn/shop/files/mercury-f200-l-xl-cxl-cms-uzun-extra-uzun-saft-distan-takma-deniz-motoru-f200cms.jpg?v=1765271609',url:'mercury-lager.html'},
+  {n:'Mercury F 200 XL CMS DTS Cold Fusion',sub:'Mercury',p:'1.376.000 ден',key:'f200cf',img:'https://cdn11.bigcommerce.com/s-5a502/images/stencil/1280x1280/products/4171/23808/Mercury-200hp-four-stroke-outboard-cold-fusion-white__11386.1677629346.jpg?c=2',url:'mercury-lager.html'},
+  {n:'Mercury F 250 XL AMS DTS',sub:'Mercury',p:'1.701.350 ден',key:'f250',img:'https://cdn11.bigcommerce.com/s-5a502/images/stencil/500x659/products/4223/23379/Mercury-250-Outboard--Engine-Verado-Port__34517.1678748169.jpg?c=2',url:'mercury-lager.html'},
+  /* ── Vesta — key = PRODUCTS object key ── */
+  {n:'Vesta Marine Jet 750',sub:'Vesta',p:'77.250 ден',key:'mj750',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-jet-4.jpg',url:'vesta-lager.html'},
+  {n:'Vesta Marine 750',sub:'Vesta',p:'105.060 ден',key:'m750',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-750-2.jpg',url:'vesta-lager.html'},
+  {n:'Vesta Marine 1000',sub:'Vesta',p:'117.420 ден',key:'m1000',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-1000-3.jpg',url:'vesta-lager.html'},
+  {n:'Vesta Marine 1300',sub:'Vesta',p:'166.860 ден',key:'m1300',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-1300-5.jpg',url:'vesta-lager.html'},
+  {n:'Vesta Marine 1800',sub:'Vesta',p:'215.680 ден',key:'m1800',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-1800-3.jpg',url:'vesta-lager.html'},
+  {n:'Vesta Marine 2700',sub:'Vesta',p:'301.580 ден',key:'m2700',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-2700-3.jpg',url:'vesta-lager.html'},
+  {n:'Vesta Marine 3500',sub:'Vesta',p:'370.180 ден',key:'m3500',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-3500-3.jpg',url:'vesta-lager.html'},
+  {n:'Vesta Marine 4000',sub:'Vesta',p:'412.820 ден',key:'m4000',img:'',url:'vesta-lager.html'},
+  {n:'Vesta Marine 5000',sub:'Vesta',p:'486.980 ден',key:'m5000',img:'',url:'vesta-lager.html'},
+  {n:'Vesta Marine Jet Duo',sub:'Vesta',p:'',key:'mjduo',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-jet-duo-5.jpg',url:'vesta-lager.html'},
+  /* ── Jobe — key = exact name in PRODUCTS array ── */
+  {n:'Jobe Hotseat 1P',sub:'Jobe',lbl:'Гуми',p:'10.950 ден',key:'Гума за влечење Jobe Hotseat 1P',img:'https://www.jobesports.com/uploads/product/230124003-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Hydra 1P',sub:'Jobe',lbl:'Гуми',p:'10.790 ден',key:'Гума за влечење Jobe Hydra 1P',img:'https://www.jobesports.com/uploads/product/230125001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Revolve 1P',sub:'Jobe',lbl:'Гуми',p:'16.290 ден',key:'Гума за влечење Jobe Revolve 1P',img:'https://www.jobesports.com/uploads/product/230120001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Rumble Red 1P',sub:'Jobe',lbl:'Гуми',p:'7.190 ден',key:'Гума за влечење Jobe Rumble Red 1P',img:'https://www.jobesports.com/uploads/product/230123002-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Rumble Teal 1P',sub:'Jobe',lbl:'Гуми',p:'7.190 ден',key:'Гума за влечење Jobe Rumble Teal 1P',img:'https://www.jobesports.com/uploads/product/230123001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Shark 1P',sub:'Jobe',lbl:'Гуми',p:'16.300 ден',key:'Гума за влечење Jobe Shark 1P',img:'https://www.jobesports.com/uploads/product/230125003-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Trooper 1P',sub:'Jobe',lbl:'Гуми',p:'20.300 ден',key:'Гума за влечење Jobe Trooper 1P',img:'https://www.jobesports.com/uploads/product/230524001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Airstream 2P',sub:'Jobe',lbl:'Гуми',p:'17.850 ден',key:'Гума за влечење Jobe Airstream 2P',img:'https://www.jobesports.com/uploads/product/230225003-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Binar 2P',sub:'Jobe',lbl:'Гуми',p:'28.250 ден',key:'Гума за влечење Jobe Binar 2P',img:'https://www.jobesports.com/uploads/product/230223001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Compound 2P',sub:'Jobe',lbl:'Гуми',p:'33.350 ден',key:'Гума за влечење Jobe Compound 2P',img:'https://www.jobesports.com/uploads/product/230225002-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Double Trouble 2P',sub:'Jobe',lbl:'Гуми',p:'11.500 ден',key:'Гума за влечење Jobe Double Trouble 2P',img:'https://www.jobesports.com/uploads/product/230223003-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Droplet 2P',sub:'Jobe',lbl:'Гуми',p:'17.990 ден',key:'Гума за влечење Jobe Droplet 2P',img:'https://www.jobesports.com/uploads/product/230225001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Proton 2P',sub:'Jobe',lbl:'Гуми',p:'22.790 ден',key:'Гума за влечење Jobe Proton 2P',img:'https://www.jobesports.com/uploads/product/230226003-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Tribal 3P',sub:'Jobe',lbl:'Гуми',p:'26.790 ден',key:'Гума за влечење Jobe Tribal 3P',img:'https://www.jobesports.com/uploads/product/230322001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Binar 3P',sub:'Jobe',lbl:'Гуми',p:'36.450 ден',key:'Гума за влечење Jobe Binar 3P',img:'https://www.jobesports.com/uploads/product/230323001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Droplet 3P',sub:'Jobe',lbl:'Гуми',p:'24.390 ден',key:'Гума за влечење Jobe Droplet 3P',img:'https://www.jobesports.com/uploads/product/230325004-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Proton 3P',sub:'Jobe',lbl:'Гуми',p:'34.350 ден',key:'Гума за влечење Jobe Proton 3P',img:'https://www.jobesports.com/uploads/product/230326002-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Binar 4P',sub:'Jobe',lbl:'Гуми',p:'40.300 ден',key:'Гума за влечење Jobe Binar 4P',img:'https://www.jobesports.com/uploads/product/230423001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Logo Wakeboard',sub:'Jobe',lbl:'Вејкборд',p:'19.000 ден',key:'Вејкборд Jobe Logo',img:'https://www.jobesports.com/uploads/product/272524001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Prolix Wakeboard',sub:'Jobe',lbl:'Вејкборд',p:'23.600 ден',key:'Вејкборд Jobe Prolix (нов модел)',img:'https://www.jobesports.com/uploads/product/272525001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Vanity Wakeboard',sub:'Jobe',lbl:'Вејкборд',p:'20.500 ден',key:'Вејкборд Jobe Vanity',img:'https://www.jobesports.com/uploads/product/272524002-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Nitro Vezovi',sub:'Jobe',lbl:'Вејкборд',p:'19.390 ден',key:'Везови за вејкборд Jobe Nitro',img:'https://www.jobesports.com/uploads/product/393020001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Republik Vezovi',sub:'Jobe',lbl:'Вејкборд',p:'16.890 ден',key:'Везови за вејкборд Jobe Republik',img:'https://www.jobesports.com/uploads/product/393123001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Host Vezovi',sub:'Jobe',lbl:'Вејкборд',p:'16.690 ден',key:'Везови за вејкборд Jobe Host',img:'https://www.jobesports.com/uploads/product/393121002-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Jinx Junior Set',sub:'Jobe',lbl:'Вејкборд',p:'31.980 ден',key:'Сет Вејкборд Jobe Jinx Junior + Junior везови',img:'https://www.jobesports.com/uploads/product/278821008-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Logo + Maze Set',sub:'Jobe',lbl:'Вејкборд',p:'29.750 ден',key:'Сет Вејкборд Jobe Logo + Maze везови',img:'https://www.jobesports.com/uploads/product/278824012-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Vanity + Maze Set',sub:'Jobe',lbl:'Вејкборд',p:'36.190 ден',key:'Сет Вејкборд Jobe Vanity + Maze пакет',img:'https://www.jobesports.com/uploads/product/278824010-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Allegre Skii Crveni',sub:'Jobe',lbl:'Скии',p:'17.600 ден',key:'Скии JOBE Allegre Combo — црвени',img:'https://www.jobesports.com/uploads/product/203326002-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Allegre Skii Tirkizni',sub:'Jobe',lbl:'Скии',p:'17.600 ден',key:'Скии JOBE Allegre Combo — тиркизни',img:'https://www.water-motion.gr/4505-superlarge_default/jobe-allegre-combo-waterskis-teal.jpg',url:'jobe.html'},
+  {n:'Jobe Allegre Skii Zeleni',sub:'Jobe',lbl:'Скии',p:'17.800 ден',key:'Скии за вода Jobe Allegre Combo — зелени',img:'https://www.jobesports.com/uploads/product/203326003-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Hemi Combo Skii',sub:'Jobe',lbl:'Скии',p:'18.490 ден',key:'Скии за вода Jobe Hemi Combo',img:'https://www.jobesports.com/uploads/product/202426001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Buzz Trainers Skii',sub:'Jobe',lbl:'Скии',p:'14.500 ден',key:'Скии за вода Jobe Buzz Trainers (почетнички)',img:'https://www.jobesports.com/uploads/product/203421001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Mode Slalom Skii',sub:'Jobe',lbl:'Скии',p:'14.390 ден',key:'Скии Jobe Mode Slalom',img:'https://www.jobesports.com/uploads/product/262526001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Chipper Multi Board',sub:'Jobe',lbl:'Мулти',p:'19.550 ден',key:'Даска Chipper Multi Position Board',img:'https://www.jobesports.com/uploads/product/252525001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Omnia Multi Board',sub:'Jobe',lbl:'Мулти',p:'29.350 ден',key:'Даска Omnia Multi Position Board',img:'https://www.jobesports.com/uploads/product/252325001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Stimmel Multi Board',sub:'Jobe',lbl:'Мулти',p:'19.550 ден',key:'Даска Stimmel Multi Position Board',img:'https://www.jobesports.com/uploads/product/252525002-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Fragment Life Vest Maski',sub:'Jobe',lbl:'Елеци',p:'10.700 ден',key:'Елек Jobe Fragment Life Vest машки темна плава',img:'https://www.jobesports.com/uploads/product/244923010-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Neoprene Life Vest Maski',sub:'Jobe',lbl:'Елеци',p:'7.100 ден',key:'Елек Jobe Neoprene Life Vest машки бургундска',img:'https://www.jobesports.com/uploads/product/244922002-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Segmented Jet Life Vest',sub:'Jobe',lbl:'Елеци',p:'8.790 ден',key:'Елек Jobe Segmented Jet Life Vest машки',img:'https://www.jobesports.com/uploads/product/244921008-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Fragment Vest Men Burgundy',sub:'Jobe',lbl:'Елеци',p:'10.700 ден',key:'Неопренски елек Jobe Fragment Vest Men Burgundy',img:'https://www.jobesports.com/uploads/product/244922009-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Fragment Vest Men Grey',sub:'Jobe',lbl:'Елеци',p:'10.150 ден',key:'Неопренски елек Jobe Fragment Vest Men Grey',img:'https://www.jobesports.com/uploads/product/244924001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe 4 Buckle Vest Maski',sub:'Jobe',lbl:'Елеци',p:'4.550 ден',key:'Елек Jobe 4 Buckle Vest — плав',img:'https://www.jobesports.com/uploads/product/244823020-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Dual Vest Maski',sub:'Jobe',lbl:'Елеци',p:'2.870 ден',key:'Елек Jobe Dual Vest — плав',img:'https://www.jobesports.com/uploads/product/244823024-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Neoprene Vest Women Rose Pink',sub:'Jobe',lbl:'Елеци',p:'8.850 ден',key:'Елек Jobe Neoprene Vest Women Rose Pink',img:'https://www.jobesports.com/uploads/product/244922005-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Unify Life Vest Women',sub:'Jobe',lbl:'Елеци',p:'8.690 ден',key:'Елек Jobe Unify Life Vest Vintage женски розев',img:'https://www.jobesports.com/uploads/product/244923006-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Neoprene Vest Youth Green',sub:'Jobe',lbl:'Елеци',p:'5.520 ден',key:'Елек детски Jobe Neoprene Vest Youth Lime Green',img:'https://www.jobesports.com/uploads/product/244921011-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Safety Vest Detski',sub:'Jobe',lbl:'Елеци',p:'6.590 ден',key:'Неопренски елек Jobe Safety Vest детски',img:'https://www.jobesports.com/uploads/product/244920001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Aero Yarra 10.6 SUP',sub:'Jobe',lbl:'SUP',p:'46.700 ден',key:'СУП даска Jobe Aero Yarra 10.6 Package Steel Blue',img:'https://www.jobesports.com/uploads/product/486425009-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Duna Elite 11.6 SUP',sub:'Jobe',lbl:'SUP',p:'78.200 ден',key:'СУП даска Jobe Duna Elite 11.6 Package',img:'https://www.jobesports.com/uploads/product/486423004-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Leona 10.6 SUP',sub:'Jobe',lbl:'SUP',p:'49.990 ден',key:'СУП даска Jobe Leona 10.6',img:'https://www.jobesports.com/uploads/product/486423003-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Veslo za SUP',sub:'Jobe',lbl:'SUP',p:'11.950 ден',key:'Весло Jobe за SUP Fiberglass 3 парчиња — лајм',img:'https://www.jobesports.com/uploads/product/486721005-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Foot Pump',sub:'Jobe',lbl:'Пумпи',p:'1.550 ден',key:'Ножна пумпа Jobe Foot Pump',img:'https://www.jobesports.com/uploads/product/410017101-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Air Pump 12V',sub:'Jobe',lbl:'Пумпи',p:'2.100 ден',key:'Пумпа Jobe Air Pump 12V',img:'https://www.jobesports.com/uploads/product/410019003-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Air Pump 230V',sub:'Jobe',lbl:'Пумпи',p:'2.500 ден',key:'Пумпа Jobe Air Pump 230V',img:'https://www.jobesports.com/uploads/product/410019001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Portable Electric Air Pump',sub:'Jobe',lbl:'Пумпи',p:'18.900 ден',key:'Пумпа Jobe Portable Electric Air Pump (USB)',img:'https://www.jobesports.com/uploads/product/410022001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe SUP Pump 12V',sub:'Jobe',lbl:'Пумпи',p:'12.490 ден',key:'Пумпа Jobe за SUP 12V',img:'https://www.jobesports.com/uploads/product/410020001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe PWC Fender Black',sub:'Jobe',lbl:'Друго',p:'1.500 ден',key:'Бова за чамец Jobe PWC Fender Black',img:'https://www.jobesports.com/uploads/product/400020001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Emergency Cord',sub:'Jobe',lbl:'Друго',p:'2.190 ден',key:'Сигурносен каиш Jobe Emergency Cord',img:'https://www.jobesports.com/uploads/product/420021001-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Infinity Defender 2M',sub:'Jobe',lbl:'Друго',p:'20.050 ден',key:'Заштитна бова Infinity Defender 2M',img:'https://www.jobesports.com/uploads/product/281026010-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Mini Manta Dusek',sub:'Jobe',lbl:'Infinity',p:'20.000 ден',key:'Душек за вода Jobe Mini Manta',img:'https://www.jobesports.com/uploads/product/280025002-zoom.jpg',url:'jobe.html'},
+  {n:'Jobe Infinity Comfort Chair',sub:'Jobe',lbl:'Infinity',p:'15.250 ден',key:'Лежалка Jobe Infinity Comfort Chair',img:'https://www.jobesports.com/uploads/product/281020010-zoom.jpg',url:'jobe.html'}
 ];
+
+/* ── Deep link: open the product modal on the target page ─── */
+function handleDeepLink(){
+  var h=window.location.hash;
+  if(!h||h.slice(0,4)!=='#gs:')return;
+  var key='';
+  try{key=decodeURIComponent(h.slice(4));}catch(e){key=h.slice(4);}
+  if(!key)return;
+  if(typeof window.openProd==='function'){window.openProd(key);return;}
+  if(typeof window.openProdModal==='function'){window.openProdModal(key);}
+}
 
 /* ── Init ─────────────────────────────────────────────────── */
 function init(){
+  /* Handle deep link on this page load */
+  setTimeout(handleDeepLink,120);
+  window.addEventListener('hashchange',function(){setTimeout(handleDeepLink,60);});
+
   var header=document.getElementById('site-header');
   if(!header)return;
   var inner=header.querySelector('.max-w-7xl');
@@ -172,7 +179,6 @@ function init(){
     this.style.borderColor='rgba(255,255,255,0.15)';
     setTimeout(hideDrop,220);
   });
-  /* Prevent mousedown on dropdown from blurring the input before click fires */
   drop.addEventListener('mousedown',function(e){e.preventDefault();});
   inp.addEventListener('input',function(){
     var q=this.value.trim();
@@ -201,15 +207,15 @@ function init(){
   }
   function hideDrop(){drop.style.display='none';drop.innerHTML='';focusIdx=-1;}
 
+  function buildUrl(r){
+    return r.key?r.url+'#gs:'+encodeURIComponent(r.key):r.url;
+  }
+
   function showDrop(q){
     var terms=q.toLowerCase().split(/\s+/).filter(Boolean);
-
-    /* 1 — Page shortcuts: match if any term appears in kw */
     var matchedPages=PAGES.filter(function(pg){
       return terms.some(function(t){return pg.kw.toLowerCase().includes(t);});
     });
-
-    /* 2 — Product matches scored by term coverage */
     var scored=[];
     C.forEach(function(item){
       var hay=(item.n+' '+item.sub+' '+(item.lbl||'')).toLowerCase();
@@ -218,33 +224,22 @@ function init(){
       if(score>0)scored.push({item:item,score:score});
     });
     scored.sort(function(a,b){return b.score-a.score;});
-
-    /* 3 — Group by sub, respecting a per-sub cap */
-    var subGroups={};   /* sub → {items:[],total:0} */
-    var subOrder=[];
+    var subGroups={};var subOrder=[];
     scored.forEach(function(s){
       var sb=s.item.sub;
       if(!subGroups[sb]){subGroups[sb]={items:[],total:0};subOrder.push(sb);}
       subGroups[sb].total++;
     });
-
-    /* Dynamic cap: 1 sub → 10; 2 subs → 7; 3+ subs → 5 */
-    var numSubs=subOrder.length;
-    var cap=numSubs===1?10:numSubs===2?7:5;
-
+    var cap=subOrder.length===1?10:subOrder.length===2?7:5;
     scored.forEach(function(s){
       var sb=s.item.sub;
       if(subGroups[sb].items.length<cap)subGroups[sb].items.push(s.item);
     });
-
     if(!matchedPages.length&&!subOrder.length){
       drop.innerHTML='<div style="padding:14px 16px;font-family:\'Inter\',sans-serif;font-size:.82rem;color:rgba(255,255,255,.4);">Нема резултати</div>';
       drop.style.display='block';return;
     }
-
     var html='';
-
-    /* Page shortcuts section */
     if(matchedPages.length){
       html+='<div style="padding:8px 16px 4px;font-family:\'Oswald\',sans-serif;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(124,219,245,.7);">Прегледај страница</div>';
       matchedPages.forEach(function(pg){
@@ -258,19 +253,18 @@ function init(){
         html+='</div></a>';
       });
     }
-
-    /* Product groups by sub */
     subOrder.forEach(function(sb){
       var grp=subGroups[sb];
       if(!grp.items.length)return;
       html+='<div style="padding:8px 16px 4px;font-family:\'Oswald\',sans-serif;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(124,219,245,.7);">'+esc(sb)+'</div>';
       grp.items.forEach(function(r){
+        var linkUrl=buildUrl(r);
         var thumb=r.img
           ?'<img src="'+esc(r.img)+'" alt="" style="width:48px;height:36px;object-fit:cover;border-radius:4px;flex-shrink:0;background:#0D1E2E;" loading="lazy" />'
           :'<div style="width:48px;height:36px;border-radius:4px;background:#0D1E2E;flex-shrink:0;"></div>';
         var sublbl=r.lbl?esc(r.lbl)+' · ':'';
         var priceStr=r.p?'<span style="color:#7CDBF5;">'+esc(r.p)+'</span>':'';
-        html+='<a href="'+esc(r.url)+'" role="option" aria-selected="false" '+
+        html+='<a href="'+esc(linkUrl)+'" role="option" aria-selected="false" '+
           'style="display:flex;align-items:center;gap:10px;padding:8px 16px;text-decoration:none;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.04);" '+
           'onmouseover="this.style.background=\'rgba(19,164,216,0.1)\'" onmouseout="this.style.background=\'\'">';
         html+=thumb;
@@ -279,7 +273,6 @@ function init(){
         html+='<div style="font-family:\'Inter\',sans-serif;font-size:.72rem;color:rgba(255,255,255,.45);margin-top:1px;">'+sublbl+priceStr+'</div>';
         html+='</div></a>';
       });
-      /* "Show all" link when cap was hit */
       if(grp.total>grp.items.length&&SUB_PAGE[sb]){
         var rem=grp.total-grp.items.length;
         html+='<a href="'+esc(SUB_PAGE[sb])+'" role="option" aria-selected="false" '+
@@ -289,7 +282,6 @@ function init(){
         html+='</a>';
       }
     });
-
     drop.innerHTML=html;
     drop.style.display='block';
     focusIdx=-1;
