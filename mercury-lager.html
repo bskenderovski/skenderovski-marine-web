@@ -504,5 +504,5 @@ const savedLang=localStorage.getItem('sm-lang')||'mk';
 document.querySelectorAll('.lang-btn').forEach(btn=>{btn.classList.toggle('active',btn.dataset.lang===savedLang);btn.addEventListener('click',()=>{localStorage.setItem('sm-lang',btn.dataset.lang);applyLang(btn.dataset.lang);});});
 applyLang(savedLang);
 </script>
-</body>
+<script src="search.js"></script></body>
 </html>

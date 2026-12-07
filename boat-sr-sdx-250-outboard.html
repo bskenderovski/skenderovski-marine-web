@@ -242,4 +242,4 @@ const fm=document.getElementById('full-menu');document.getElementById('menu-btn'
 document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>{const l=b.dataset.lang;localStorage.setItem('sm-lang',l);document.querySelectorAll('.lang-btn').forEach(x=>x.classList.toggle('active',x.dataset.lang===l));document.documentElement.lang=l;}));
 (function(){const l=localStorage.getItem('sm-lang')||'mk';document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));document.documentElement.lang=l;})();
 </script>
-</body></html>
+<script src="search.js"></script></body></html>
