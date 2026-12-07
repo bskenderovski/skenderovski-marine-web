@@ -170,8 +170,10 @@ function init(){
   inp.addEventListener('blur',function(){
     this.style.background='rgba(255,255,255,0.07)';
     this.style.borderColor='rgba(255,255,255,0.15)';
-    setTimeout(hideDrop,180);
+    setTimeout(hideDrop,220);
   });
+  /* Prevent mousedown on dropdown from blurring the input before click fires */
+  drop.addEventListener('mousedown',function(e){e.preventDefault();});
   inp.addEventListener('input',function(){
     var q=this.value.trim();
     clearBtn.style.display=q?'block':'none';
