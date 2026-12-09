@@ -124,6 +124,24 @@ var C=[
   {n:'Jobe Infinity Comfort Chair',sub:'Jobe',lbl:'Infinity',p:'15.250 ден',key:'Лежалка Jobe Infinity Comfort Chair',img:'https://www.jobesports.com/uploads/product/281020010-zoom.jpg',url:'jobe.html'}
 ];
 
+/* ── Latin → Cyrillic transliteration (Macedonian) ─────────── */
+function latinToCyrillic(s){
+  // Multi-char sequences must come before their component letters
+  var map=[
+    ['sh','ш'],['ch','ч'],['zh','ж'],
+    ['lj','љ'],['nj','њ'],['gj','ѓ'],['kj','ќ'],
+    ['dz','ѕ'],
+    ['a','а'],['b','б'],['v','в'],['g','г'],['d','д'],
+    ['e','е'],['z','з'],['i','и'],['j','ј'],['k','к'],
+    ['l','л'],['m','м'],['n','н'],['o','о'],['p','п'],
+    ['r','р'],['s','с'],['t','т'],['u','у'],['f','ф'],
+    ['h','х'],['c','ц'],['w','в'],['y','и'],['x','кс']
+  ];
+  var r=s;
+  map.forEach(function(p){r=r.split(p[0]).join(p[1]);});
+  return r;
+}
+
 /* ── Deep link: open the product modal on the target page ─── */
 function handleDeepLink(){
   var h=window.location.hash;
@@ -213,14 +231,20 @@ function init(){
 
   function showDrop(q){
     var terms=q.toLowerCase().split(/\s+/).filter(Boolean);
+    // Also check each term transliterated to Cyrillic so Latin input finds Cyrillic products
+    var transTerms=terms.map(latinToCyrillic);
+    function matchesAny(hay,idx){
+      return hay.includes(terms[idx])||hay.includes(transTerms[idx]);
+    }
     var matchedPages=PAGES.filter(function(pg){
-      return terms.some(function(t){return pg.kw.toLowerCase().includes(t);});
+      var kw=pg.kw.toLowerCase();
+      return terms.some(function(t,i){return kw.includes(t)||kw.includes(transTerms[i]);});
     });
     var scored=[];
     C.forEach(function(item){
       var hay=(item.n+' '+item.sub+' '+(item.lbl||'')).toLowerCase();
       var score=0;
-      terms.forEach(function(t){if(hay.includes(t))score++;});
+      terms.forEach(function(t,i){if(matchesAny(hay,i))score++;});
       if(score>0)scored.push({item:item,score:score});
     });
     scored.sort(function(a,b){return b.score-a.score;});
