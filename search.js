@@ -286,8 +286,9 @@ function init(){
         var thumb=r.img
           ?'<img src="'+esc(r.img)+'" alt="" style="width:48px;height:36px;object-fit:cover;border-radius:4px;flex-shrink:0;background:#0D1E2E;" loading="lazy" />'
           :'<div style="width:48px;height:36px;border-radius:4px;background:#0D1E2E;flex-shrink:0;"></div>';
-        var sublbl=r.lbl?esc(r.lbl)+' · ':'';
-        var priceStr=r.p?'<span style="color:#7CDBF5;">'+esc(r.p)+'</span>':'';
+        var showPrice=r.p&&r.sub==='Jobe'; // only Jobe shows price in results; others show it after the click
+        var sublbl=r.lbl?esc(r.lbl)+(showPrice?' · ':''):'';
+        var priceStr=showPrice?'<span style="color:#7CDBF5;">'+esc(r.p)+'</span>':'';
         html+='<a href="'+esc(linkUrl)+'" role="option" aria-selected="false" '+
           'style="display:flex;align-items:center;gap:10px;padding:8px 16px;text-decoration:none;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.04);" '+
           'onmouseover="this.style.background=\'rgba(19,164,216,0.1)\'" onmouseout="this.style.background=\'\'">';

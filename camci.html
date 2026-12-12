@@ -590,11 +590,7 @@ function renderCards() {
       : `<img src="https://placehold.co/800x500/${b.brand === 'searay' ? '0A1829/13A4D8' : '091A2A/7CDBF5'}?text=${encodeURIComponent(b.brandLabel)}" alt="${b.fullName}" loading="lazy" />`;
 
     const t = LANG[currentLang] || LANG.mk;
-    const priceAskLabel = t['boats.price_ask'] || 'Контактирај за цена';
     const viewDetailsLabel = t['boats.view_details'] || 'Погледни Детали';
-    const priceHtml = b.price > 0
-      ? `<div style="font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;color:var(--blue-dark);margin-top:.5rem;">${b.priceEur.toLocaleString('de-DE')} EUR <span style="color:var(--ink-soft);font-size:.85rem;font-weight:400;">/ ${b.price.toLocaleString('mk-MK')} ден</span></div>`
-      : `<div style="font-family:'Inter',sans-serif;font-size:.82rem;color:var(--ink-soft);margin-top:.4rem;">${priceAskLabel}</div>`;
 
     const len = b.specs['Должина'] || '';
     const cap = b.specs['Капацитет'] || '';
@@ -618,7 +614,6 @@ function renderCards() {
           ${cap ? `<span style="font-size:.78rem;color:var(--ink-soft);font-family:'Inter',sans-serif;"><svg style="display:inline;margin-right:3px;vertical-align:-2px;" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a6 6 0 0 1 12 0v2"/></svg>${cap}</span>` : ''}
         </div>
         <h3 style="font-family:'Oswald',sans-serif;font-size:1.2rem;font-weight:600;text-transform:uppercase;letter-spacing:-0.01em;color:var(--ink);line-height:1.15;">${b.name}</h3>
-        ${priceHtml}
         <span class="btn btn-primary" style="margin-top:1rem;width:100%;font-size:.8rem;display:flex;">
           ${viewDetailsLabel}
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
