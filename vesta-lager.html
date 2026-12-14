@@ -439,8 +439,8 @@ function openProd(id){
     priceBlock.style.display='none';soonMsg.style.display='';
   }else{
     soonMsg.style.display='none';priceBlock.style.display='';
-    document.getElementById('modal-price').textContent=p.price;
-    document.getElementById('modal-price-eur').textContent=p.eur;
+    document.getElementById('modal-price').textContent=p.eur.replace(/^≈\s*/,'');
+    document.getElementById('modal-price-eur').textContent='≈ '+p.price;
   }
   if(p.specs&&p.specs.length){
     specsEl.innerHTML='<table style="width:100%;border-collapse:collapse;font-family:\'Inter\',sans-serif;">'+p.specs.map(s=>'<tr style="border-bottom:1px solid rgba(255,255,255,.07);"><td style="padding:.45rem .2rem;font-size:.75rem;color:rgba(255,255,255,.45);white-space:nowrap;padding-right:1.25rem;">'+(t[s[0]]||s[0])+'</td><td style="padding:.45rem 0;font-size:.78rem;font-weight:600;color:#fff;text-align:right;">'+s[1]+'</td></tr>').join('')+'</table>';

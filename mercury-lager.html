@@ -454,9 +454,10 @@ function openProd(id){
   document.getElementById('modal-img').alt=p.name;
   const specs=[{l:t['spec.hp'],v:p.hp},{l:t['spec.cc'],v:p.cc},{l:t['spec.wt'],v:p.wt},{l:t['spec.cyl'],v:p.cyl},{l:t['spec.color'],v:p.color},{l:t['spec.start'],v:p.start},{l:t['spec.alt'],v:p.alt},{l:t['spec.sc'],v:p.sc},{l:t['spec.fuel'],v:p.fuel}].filter(s=>s.v!==undefined);
   document.getElementById('modal-specs').innerHTML=specs.map(s=>`<div style="background:rgba(255,255,255,.06);border-radius:.45rem;padding:.65rem .85rem;"><div style="font-size:.58rem;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.38);font-family:'Oswald',sans-serif;">${s.l}</div><div style="font-size:.95rem;font-weight:700;color:#fff;font-family:'Oswald',sans-serif;margin-top:.15rem;">${s.v}</div></div>`).join('');
-  document.getElementById('modal-price').textContent=p.price;
-  const eurEl=document.getElementById('modal-price-eur');
-  eurEl.innerHTML=p.eurOld?`${p.eur} <span style="text-decoration:line-through;opacity:.5;">${p.eurOld}</span>`:p.eur;
+  const eurMain=p.eur.replace(/^≈\s*/,'');
+  const priceEl=document.getElementById('modal-price');
+  if(p.eurOld){priceEl.innerHTML=`${eurMain} <span style="font-size:.5em;font-weight:400;text-decoration:line-through;opacity:.5;">${p.eurOld.replace(/^≈\s*/,'')}</span>`;}else{priceEl.textContent=eurMain;}
+  document.getElementById('modal-price-eur').textContent='≈ '+p.price;
   document.getElementById('modal-wa').href=`https://wa.me/38970228608?text=${p.wa}`;
   document.getElementById('prod-modal').classList.add('open');
   document.body.style.overflow='hidden';

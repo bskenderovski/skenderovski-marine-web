@@ -287,8 +287,8 @@ function openBoat(i){
   specsEl.innerHTML='<table style="width:100%;border-collapse:collapse;font-family:\'Inter\',sans-serif;">'+
     Object.entries(bmBoat.specs).map(([k,v])=>'<tr style="border-bottom:1px solid rgba(255,255,255,.07);"><td style="padding:.45rem .2rem;font-size:.75rem;color:rgba(255,255,255,.45);white-space:nowrap;padding-right:1.25rem;">'+(t['spec.'+k]||k)+'</td><td style="padding:.45rem 0;font-size:.78rem;font-weight:600;color:#fff;text-align:right;">'+v+'</td></tr>').join('')+
     '</table>';
-  document.getElementById('bm-price').textContent=bmBoat.den+' ден';
-  document.getElementById('bm-price-eur').textContent='≈ '+bmBoat.price+' €';
+  document.getElementById('bm-price').textContent=bmBoat.price+' €';
+  document.getElementById('bm-price-eur').textContent='≈ '+bmBoat.den+' ден';
   document.getElementById('bm-wa').href='https://wa.me/38970228608?text='+encodeURIComponent('Здраво, ме интересира: '+bmBoat.name);
   document.getElementById('bm-link').href=bmBoat.url;
   document.getElementById('boat-modal').classList.add('open');
