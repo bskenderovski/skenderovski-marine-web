@@ -266,9 +266,7 @@ function renderCards(){
       <div class="boat-card-body">
         <div style="margin-bottom:.3rem;">${statusHtml}</div>
         <p style="font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:600;color:var(--ink);text-transform:uppercase;letter-spacing:-.01em;line-height:1.2;margin-bottom:.3rem;">${b.name}</p>
-        <p style="font-family:'Inter',sans-serif;font-size:.82rem;color:var(--ink-soft);margin-bottom:.25rem;">${b.specs.length} · ${b.specs.weight} · ${t['spec.engine']} ${b.specs.engine}</p>
-        <div style="font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;color:var(--blue-dark);letter-spacing:-.02em;margin-top:.25rem;">${b.den} <span style="font-size:.82rem;font-weight:500;color:var(--ink-soft);margin-left:.2rem;">ден</span></div>
-        <div style="font-size:.75rem;color:var(--ink-soft);font-family:'Inter',sans-serif;margin-bottom:.75rem;">≈ ${b.price} €</div>
+        <p style="font-family:'Inter',sans-serif;font-size:.82rem;color:var(--ink-soft);margin-bottom:.75rem;">${b.specs.length} · ${b.specs.weight} · ${t['spec.engine']} ${b.specs.engine}</p>
         ${b.sold?'':`<button style="display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;padding:.65rem 1rem;background:linear-gradient(180deg,#1AB4E8,var(--blue-dark));color:#06141C;border-radius:.35rem;font-family:'Oswald',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:none;cursor:pointer;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease;box-shadow:0 8px 20px -8px rgba(19,164,216,.5);"
           onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 12px 28px -8px rgba(19,164,216,.65)'"
           onmouseout="this.style.transform='';this.style.boxShadow='0 8px 20px -8px rgba(19,164,216,.5)'">${t['prod.view']}</button>`}
@@ -289,8 +287,8 @@ function openBoat(i){
   specsEl.innerHTML='<table style="width:100%;border-collapse:collapse;font-family:\'Inter\',sans-serif;">'+
     Object.entries(bmBoat.specs).map(([k,v])=>'<tr style="border-bottom:1px solid rgba(255,255,255,.07);"><td style="padding:.45rem .2rem;font-size:.75rem;color:rgba(255,255,255,.45);white-space:nowrap;padding-right:1.25rem;">'+(t['spec.'+k]||k)+'</td><td style="padding:.45rem 0;font-size:.78rem;font-weight:600;color:#fff;text-align:right;">'+v+'</td></tr>').join('')+
     '</table>';
-  document.getElementById('bm-price').textContent=bmBoat.den+' ден';
-  document.getElementById('bm-price-eur').textContent='≈ '+bmBoat.price+' €';
+  document.getElementById('bm-price').textContent=bmBoat.price+' €';
+  document.getElementById('bm-price-eur').textContent='≈ '+bmBoat.den+' ден';
   document.getElementById('bm-wa').href='https://wa.me/38970228608?text='+encodeURIComponent('Здраво, ме интересира: '+bmBoat.name);
   document.getElementById('bm-link').href=bmBoat.url;
   document.getElementById('boat-modal').classList.add('open');
