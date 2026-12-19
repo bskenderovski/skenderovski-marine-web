@@ -76,12 +76,20 @@ function buildModal(){
     btn.textContent='\u0418\u0441\u043F\u0440\u0430\u045C\u0430\u045A\u0435...';
     btn.disabled=true;
     if(note)note.textContent='';
-    fetch('https://formsubmit.co/ajax/bojan@skenderovski.com.mk',{
-      method:'POST',body:fd,headers:{'Accept':'application/json'}
-    }).then(function(r){return r.json();}).then(function(){
+    /* FormSubmit often answers slowly even when the mail is delivered,
+       so show the thank-you window after a few seconds instead of waiting. */
+    var done=false;
+    function showThanks(){
+      if(done)return;done=true;
       document.getElementById('cm-form').style.display='none';
       document.getElementById('cm-success').style.display='block';
-    }).catch(function(){
+    }
+    var thanksTimer=setTimeout(showThanks,4000);
+    fetch('https://formsubmit.co/ajax/bojan@skenderovski.com.mk',{
+      method:'POST',body:fd,headers:{'Accept':'application/json'},keepalive:true
+    }).then(function(){clearTimeout(thanksTimer);showThanks();}).catch(function(){
+      if(done)return;
+      clearTimeout(thanksTimer);
       btn.textContent='\u0418\u0441\u043F\u0440\u0430\u0442\u0438 \u0431\u0430\u0440\u0430\u045A\u0435';
       btn.disabled=false;
       if(note)note.textContent='\u0413\u0440\u0435\u0448\u043A\u0430 — \u043F\u0440\u043E\u0431\u0430\u0458\u0442\u0435 \u043F\u043E\u043D\u043E\u0432\u043E';
