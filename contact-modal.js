@@ -49,7 +49,7 @@ function buildModal(){
         +'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#13A4D8" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>'
       +'</div>'
       +'<div style="font-family:\'Oswald\',sans-serif;font-size:1.5rem;color:#0B1620;margin-bottom:.75rem;">\u0412\u0438 \u0431\u043B\u0430\u0433\u043E\u0434\u0430\u0440\u0438\u043C\u0435!</div>'
-      +'<p style="color:#666;font-family:\'Inter\',sans-serif;font-size:.9rem;line-height:1.6;">\u0412\u0430\u0448\u0435\u0442\u043E \u0431\u0430\u0440\u0430\u045A\u0435 \u0435 \u043F\u0440\u0438\u043C\u0435\u043D\u043E. \u040C\u0435 \u0432\u0435 \u043A\u043E\u043D\u0442\u0430\u043A\u0442\u0438\u0440\u0430\u043C\u0435 \u0432\u043E \u0440\u043E\u043A \u043E\u0434 24 \u0447\u0430\u0441\u0430.</p>'
+      +'<p style="color:#666;font-family:\'Inter\',sans-serif;font-size:.9rem;line-height:1.6;">\u0412\u0430\u0448\u0435\u0442\u043E \u0431\u0430\u0440\u0430\u045A\u0435 \u0435 \u043F\u0440\u0438\u043C\u0435\u043D\u043E. \u041D\u0435\u043A\u043E\u0458 \u043E\u0434 \u043D\u0430\u0448\u0438\u043E\u0442 \u0442\u0438\u043C \u045C\u0435 \u0432\u0435 \u0438\u0441\u043A\u043E\u043D\u0442\u0430\u043A\u0442\u0438\u0440\u0430 \u0432\u043E \u0440\u043E\u043A \u043E\u0434 24 \u0447\u0430\u0441\u0430.</p>'
       +'<button onclick="closeContactModal()" style="margin-top:1.5rem;padding:.75rem 2rem;border-radius:.4rem;background:#0B1620;color:#fff;font-family:\'Oswald\',sans-serif;font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;border:none;">\u0417\u0430\u0442\u0432\u043E\u0440\u0438</button>'
     +'</div>'
     +'</div>';
