@@ -8,7 +8,6 @@ var PAGES=[
   {n:'Mercury — сите мотори на лагер',  kw:'mercury motor outboard мотор engine',        url:'mercury-lager.html',  ico:'⚙️'},
   {n:'Vesta — сите приколки на лагер',  kw:'vesta prikolka trailer приколка marine',     url:'vesta-lager.html',    ico:'🚛'},
   {n:'Jobe — водни спортови',           kw:'jobe water sports гуми вејкборд елеци sup',  url:'jobe.html',           ico:'🏄'},
-  {n:'Сите чамци — Sea Ray и Jeanneau', kw:'camci camac boat сите all',                 url:'camci.html',          ico:'⛵'},
 ];
 
 /* ── Sub → lager page ────────────────────────────────────── */
