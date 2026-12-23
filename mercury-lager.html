@@ -424,17 +424,17 @@ const LANG={
     'section.tag':'Stock','section.title':'Available Engines',
     'section.sub':'Official Mercury Marine dealer for Macedonia. All engines carry a <strong>5-year warranty</strong> and are available in short and long shaft. Prices are indicative — contact us for a final quote.',
     'section.note':'* Prices are indicative and subject to change. Contact us for a final quote and availability.',
-    'badge.warranty':'5 yr warranty','prod.view':'View details','prod.price':'Price','prod.phone':'Phone',
+    'badge.warranty':'5-year warranty','prod.view':'View details','prod.price':'Price','prod.phone':'Phone',
     'spec.hp':'HP / KW','spec.cc':'Displacement','spec.wt':'Dry Weight','spec.cyl':'Cylinders','spec.color':'Colour','spec.start':'Starting','spec.alt':'Alternator','spec.sc':'SmartCraft','spec.fuel':'Recommended Fuel',
     'cta.sub':'Interested? Call or message us.','cta.wa':'Message us on WhatsApp','cta.phone':'Call us',
   },
   sq:{
-    'section.tag':'Magazinë','section.title':'Motorë të Disponueshëm',
-    'section.sub':'Dealer Zyrtar Mercury Marine për Maqedoninë. Të gjithë motorët kanë <strong>garanci 5-vjeçare</strong> dhe janë të disponueshëm me bosht të shkurtër dhe të gjatë. Çmimet janë indikative — na kontaktoni për ofertë përfundimtare.',
+    'section.tag':'Stok','section.title':'Motorë të Disponueshëm',
+    'section.sub':'Tregtues zyrtar i Mercury Marine për Maqedoninë. Të gjithë motorët kanë <strong>garanci 5-vjeçare</strong> dhe janë të disponueshëm me bosht të shkurtër dhe të gjatë. Çmimet janë indikative — na kontaktoni për ofertë përfundimtare.',
     'section.note':'* Çmimet janë indikative dhe mund të ndryshojnë. Na kontaktoni për ofertë përfundimtare dhe disponueshmëri.',
-    'badge.warranty':'5 vjet garanci','prod.view':'Shiko detajet','prod.price':'Çmimi','prod.phone':'Telefon',
+    'badge.warranty':'Garanci 5-vjeçare','prod.view':'Shiko detajet','prod.price':'Çmimi','prod.phone':'Telefon',
     'spec.hp':'HP / KW','spec.cc':'Cilindrata','spec.wt':'Pesha e thatë','spec.cyl':'Cilindrat','spec.color':'Ngjyra','spec.start':'Ndezja','spec.alt':'Alternatori','spec.sc':'SmartCraft','spec.fuel':'Karburanti i rekomanduar',
-    'cta.sub':'Të interesuar? Na telefononi ose shkruani.','cta.wa':'Shkruani në WhatsApp','cta.phone':'Na telefononi',
+    'cta.sub':'Të interesuar? Na telefononi ose shkruani.','cta.wa':'Na shkruani në WhatsApp','cta.phone':'Na telefononi',
   }
 };
 function applyLang(code){
@@ -477,5 +477,5 @@ const savedLang=localStorage.getItem('sm-lang')||'mk';
 document.querySelectorAll('.lang-btn').forEach(btn=>{btn.classList.toggle('active',btn.dataset.lang===savedLang);btn.addEventListener('click',()=>{localStorage.setItem('sm-lang',btn.dataset.lang);applyLang(btn.dataset.lang);});});
 applyLang(savedLang);
 </script>
-<script src="search.js"></script><script src="contact-modal.js"></script></body>
+<script src="search.js"></script><script src="contact-modal.js"></script><script src="i18n.js"></script></body>
 </html>

@@ -403,7 +403,7 @@ const LANG={
     'cta.sub':'Interested? Call or message us.','cta.wa':'Message us on WhatsApp','cta.phone':'Call us',
   },
   sq:{
-    'section.tag':'Magazinë','section.title':'Rimorkio Në Magazinë',
+    'section.tag':'Stok','section.title':'Rimorkio në Stok',
     'section.sub':'Rimorkio marine për çdo varkë — nga varka të vogla peshkimi deri te kruizerë të rëndë. Çmimet janë indikative — na kontaktoni për ofertë përfundimtare.',
     'section.note':'* Çmimet janë indikative dhe mund të ndryshojnë. Na kontaktoni për ofertë përfundimtare dhe disponueshmëri.',
     'spec.payload':'Ngarkesa','spec.total':'Masa totale','spec.tare':'Masa e rimorkios',
@@ -413,7 +413,7 @@ const LANG={
     'spec.axlecap':'Kapaciteti i boshtit','spec.coating':'Mbrojtja sipërfaqësore','spec.cradle':'Mbështetja e varkës',
     'prod.view':'Shiko detajet','prod.price':'Çmimi','prod.phone':'Telefon',
     'badge.soon':'Së shpejti','soon.sub':'Detajet për këtë model janë duke u përgatitur.','soon.ask':'Pyet për informacion',
-    'cta.sub':'Të interesuar? Na telefononi ose shkruani.','cta.wa':'Shkruani në WhatsApp','cta.phone':'Na telefononi',
+    'cta.sub':'Të interesuar? Na telefononi ose shkruani.','cta.wa':'Na shkruani në WhatsApp','cta.phone':'Na telefononi',
   }
 };
 function applyLang(code){
@@ -466,5 +466,5 @@ const savedLang=localStorage.getItem('sm-lang')||'mk';
 document.querySelectorAll('.lang-btn').forEach(btn=>{btn.classList.toggle('active',btn.dataset.lang===savedLang);btn.addEventListener('click',()=>{localStorage.setItem('sm-lang',btn.dataset.lang);applyLang(btn.dataset.lang);});});
 applyLang(savedLang);
 </script>
-<script src="search.js"></script><script src="contact-modal.js"></script></body>
+<script src="search.js"></script><script src="contact-modal.js"></script><script src="i18n.js"></script></body>
 </html>

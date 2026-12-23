@@ -247,7 +247,7 @@ const LANG={
     'cta.sub':'Call or message us — we will help you find the perfect product for your needs.',
   },
   sq:{
-    'hero.badge':'Skenderovski Marine · Magazinë','hero.title':'Zgjidhni një Markë',
+    'hero.badge':'Skenderovski Marine · Stok','hero.title':'Zgjidhni një Markë',
     'hero.sub':'Shfletoni stokun tonë të plotë — zgjidhni markën që ju intereson për të parë të gjitha produktet e disponueshme.',
     'cat.boats':'Varka','cat.engines':'Motorë','cat.watersports':'Sporte Ujore','cat.trailers':'Rimorkio',
     'cta.badge':'Kërkoni Ofertë','cta.title':'Nuk e gjeni atë<br/>që po kërkoni?',
@@ -272,5 +272,5 @@ const savedLang=localStorage.getItem('sm-lang')||'mk';
 document.querySelectorAll('.lang-btn').forEach(btn=>{btn.classList.toggle('active',btn.dataset.lang===savedLang);btn.addEventListener('click',()=>{localStorage.setItem('sm-lang',btn.dataset.lang);applyLang(btn.dataset.lang);});});
 applyLang(savedLang);
 </script>
-<script src="search.js"></script><script src="contact-modal.js"></script></body>
+<script src="search.js"></script><script src="contact-modal.js"></script><script src="i18n.js"></script></body>
 </html>
