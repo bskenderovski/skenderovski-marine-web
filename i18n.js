@@ -30,6 +30,7 @@
     'чамци': ['boats', 'varka'],
     'Пон–Пет {0}:{1}–{2}:{3} · Саб {4}:{5}–{6}:{7}': ['Mon–Fri {0}:{1}–{2}:{3} · Sat {4}:{5}–{6}:{7}', 'Hën–Pre {0}:{1}–{2}:{3} · Sht {4}:{5}–{6}:{7}'],
     'Побарај понуда': ['Request a quote', 'Kërko ofertë'],
+    'Можност за плаќање на рати или на лизинг': ['Payment available in instalments or by leasing', 'Mundësi pagese me këste ose me lizing'],
     '← чамци': ['← boats', '← varka'],
     'Должина': ['Length', 'Gjatësia'],
     'Капацитет': ['Capacity', 'Kapaciteti'],
