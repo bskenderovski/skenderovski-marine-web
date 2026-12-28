@@ -56,8 +56,8 @@ var C=[
   {n:'Vesta Marine 1800',sub:'Vesta',p:'215.680 ден',key:'m1800',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-1800-3.jpg',url:'vesta-lager.html'},
   {n:'Vesta Marine 2700',sub:'Vesta',p:'301.580 ден',key:'m2700',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-2700-3.jpg',url:'vesta-lager.html'},
   {n:'Vesta Marine 3500',sub:'Vesta',p:'370.180 ден',key:'m3500',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-3500-3.jpg',url:'vesta-lager.html'},
-  {n:'Vesta Marine 4000',sub:'Vesta',p:'412.820 ден',key:'m4000',img:'',url:'vesta-lager.html'},
-  {n:'Vesta Marine 5000',sub:'Vesta',p:'486.980 ден',key:'m5000',img:'',url:'vesta-lager.html'},
+  {n:'Vesta Marine 4000',sub:'Vesta',p:'412.820 ден',key:'m4000',img:'https://vesta-trailers.com/wp-content/uploads/2026/12/vesta-trailers-marine-4000-front.jpg',url:'vesta-lager.html'},
+  {n:'Vesta Marine 5000',sub:'Vesta',p:'486.980 ден',key:'m5000',img:'https://vesta-trailers.com/wp-content/uploads/2026/11/vesta-marine-5000-front.jpg',url:'vesta-lager.html'},
   {n:'Vesta Marine Jet Duo',sub:'Vesta',p:'',key:'mjduo',img:'https://vesta-trailers.com/wp-content/uploads/2026/07/vesta-trailers-marine-jet-duo-5.jpg',url:'vesta-lager.html'},
   /* ── Jobe — key = exact name in PRODUCTS array ── */
   {n:'Jobe Hotseat 1P',sub:'Jobe',lbl:'Гуми',p:'10.950 ден',key:'Гума за влечење Jobe Hotseat 1P',img:'https://www.jobesports.com/uploads/product/230124003-zoom.jpg',url:'jobe.html'},
